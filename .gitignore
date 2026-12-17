@@ -1,0 +1,73 @@
+# ==========================================
+# 1. BÍ MẬT & CẤU HÌNH MẠNG (TUYỆT ĐỐI KHÔNG COMMIT)
+# ==========================================
+*.key
+*.pem
+*.crt
+wg*.conf
+.env
+.env.*
+secrets/
+*tailscale*key*
+*credentials*
+
+# Vẫn cho phép commit các file cấu hình mẫu
+!*.example
+!.env.example
+
+# ==========================================
+# 2. PYTHON (Nhóm PC, Gateway, Protocol, Netmeasure)
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+
+# ==========================================
+# 3. FIRMWARE / PLATFORMIO (Nhóm Phần cứng - ESP32/STM32)
+# ==========================================
+.pio/
+.pioenvs/
+.piolibdeps/
+.vscode/.browse.c_cpp.db*
+.vscode/c_cpp_properties.json
+.vscode/launch.json
+.vscode/ipch
+*.elf
+*.bin
+*.hex
+*.map
+
+# ==========================================
+# 4. FILE NẶNG (Video demo, log thô, gói tin Wireshark)
+#    -> Video tải lên Google Drive rồi dán link vào file progress
+#    -> Số liệu tổng hợp (CSV gọn, biểu đồ) lưu trong docs/measurements/
+# ==========================================
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.pcap
+*.pcapng
+*.zip
+*.rar
+raw_logs/
+*.log
+
+# ==========================================
+# 5. HỆ ĐIỀU HÀNH & TRÌNH SOẠN THẢO
+# ==========================================
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+*.swp
+*.swo
+~$*
