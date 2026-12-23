@@ -1,0 +1,164 @@
+<mxfile host="app.diagrams.net" agent="Gemini DrawIO Generator">
+  <diagram id="uav-starlink-arch-v1" name="Kiến trúc UAV Starlink">
+    <mxGraphModel dx="1881" dy="1078" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="980" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontSize=22;fontStyle=1;fontColor=#1B365D;" value="SƠ ĐỒ KIẾN TRÚC HỆ THỐNG TRUYỀN THÔNG ĐIỀU KHIỂN UAV QUA STARLINK" vertex="1">
+          <mxGeometry height="36" width="1820" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontSize=12;fontStyle=2;fontColor=#4A5568;" value="Trạm A (PC mạng độc lập) và Trạm B (Mô hình / Bàn thử dùng Starlink Mini) giao tiếp hai chiều qua đường hầm VPN xuyên CGNAT" vertex="1">
+          <mxGeometry height="24" width="1820" x="40" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="zone_pc" parent="1" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=36;fillColor=#2B6CB0;strokeColor=#2B6CB0;strokeWidth=2;swimlaneFillColor=#EBF3FA;fontFamily=Arial;fontSize=12;fontStyle=1;fontColor=#FFFFFF;" value="TRẠM MẶT ĐẤT — PC ĐIỀU KHIỂN (MẠNG A)" vertex="1">
+          <mxGeometry height="510" width="280" x="40" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="k1_pc" parent="zone_pc" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#2B6CB0;strokeWidth=1.5;fontFamily=Arial;fontSize=11;fontColor=#1A202C;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=8;spacingBottom=8;" value="&lt;b&gt;KHỐI 1: MÁY TÍNH PC ĐIỀU KHIỂN&lt;/b&gt;&lt;br&gt;&lt;i&gt;(Ground Control Station)&lt;/i&gt;&lt;br&gt;&lt;br&gt;• Phần mềm: Python / pygame GUI&lt;br&gt;• Đọc Joystick / Bàn phím (4 kênh)&lt;br&gt;• Nút ARM / DISARM &amp;amp; Dừng khẩn cấp&lt;br&gt;• Ghi log CSV (RTT, jitter, mất gói)&lt;br&gt;&lt;br&gt;&lt;b&gt;Gửi đi (CMD):&lt;/b&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;21 Byte, 20–30 Hz, CRC-16&lt;br&gt;&lt;b&gt;Nhận về (TELEM &amp;amp; RTT):&lt;/b&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;TELEM (10 Hz) &amp;amp; PING/PONG" vertex="1">
+          <mxGeometry height="270" width="240" x="20" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="k1_net_a" parent="zone_pc" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#DBEAFE;strokeColor=#2B6CB0;strokeWidth=1.5;fontFamily=Arial;fontSize=11;fontColor=#1E3A5F;align=center;verticalAlign=middle;spacing=6;" value="&lt;b&gt;MẠNG INTERNET ĐỘC LẬP&lt;/b&gt;&lt;br&gt;Router Cáp quang / 4G / 5G&lt;br&gt;&lt;i&gt;(Tách hoàn toàn với mạng Starlink&lt;br&gt;để đảm bảo gói tin đi qua vệ tinh)&lt;/i&gt;" vertex="1">
+          <mxGeometry height="100" width="240" x="20" y="385" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_pc_neta" edge="1" parent="zone_pc" source="k1_pc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=classic;endArrow=classic;strokeWidth=2;strokeColor=#2B6CB0;fontFamily=Arial;fontSize=11;fontStyle=1;labelBackgroundColor=#EBF3FA;" target="k1_net_a" value="Wi-Fi / LAN">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zone_vps" parent="1" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=36;fillColor=#C07A1C;strokeColor=#C07A1C;strokeWidth=2;swimlaneFillColor=#FEF6E7;fontFamily=Arial;fontSize=12;fontStyle=1;fontColor=#FFFFFF;" value="CLOUD &amp;amp; MẠNG TRUNG GIAN" vertex="1">
+          <mxGeometry height="310" width="250" x="470" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="k2_vps" parent="zone_vps" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#C07A1C;strokeWidth=1.5;fontFamily=Arial;fontSize=11;fontColor=#1A202C;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=8;spacingBottom=8;" value="&lt;b&gt;KHỐI 2: MÁY CHỦ VPS&lt;/b&gt;&lt;br&gt;&lt;i&gt;(Địa chỉ IPv4 công khai)&lt;/i&gt;&lt;br&gt;&lt;br&gt;• &lt;b&gt;VPN Server:&lt;/b&gt; WireGuard&amp;nbsp;&lt;br&gt;• Vai trò: Trung gian vượt tường chặn &lt;b&gt;CGNAT&lt;/b&gt; của Starlink&lt;br&gt;• Chuyển tiếp gói tin &lt;b&gt;UDP hai chiều&lt;/b&gt; giữa PC và Gateway Pi 4&lt;br&gt;• Không mở cổng điều khiển ra Internet công khai" vertex="1">
+          <mxGeometry height="236" width="214" x="18" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="zone_starlink_infra" parent="1" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=36;fillColor=#3730A3;strokeColor=#3730A3;strokeWidth=2;swimlaneFillColor=#EEF2FF;fontFamily=Arial;fontSize=12;fontStyle=1;fontColor=#FFFFFF;" value="HẠ TẦNG VỆ TINH STARLINK" vertex="1">
+          <mxGeometry height="225" width="600" x="790" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="k3_pop" parent="zone_starlink_infra" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#3730A3;strokeWidth=1.5;fontFamily=Arial;fontSize=11;fontColor=#1A202C;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=8;spacingBottom=8;" value="&lt;b&gt;TRẠM CỔNG MẶT ĐẤT&lt;/b&gt;&lt;br&gt;&lt;i&gt;(Starlink Ground Station / PoP)&lt;/i&gt;&lt;br&gt;&lt;br&gt;• Kết nối mạng trục Internet công khai với chùm vệ tinh&lt;br&gt;• Nhận &amp;amp; định tuyến đường hầm VPN tới VPS" vertex="1">
+          <mxGeometry height="152" width="235" x="20" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="k3_sat" parent="zone_starlink_infra" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#3730A3;strokeWidth=1.5;fontFamily=Arial;fontSize=11;fontColor=#1A202C;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=8;spacingBottom=8;" value="&lt;b&gt;KHỐI 3: VỆ TINH STARLINK&lt;/b&gt;&lt;br&gt;&lt;i&gt;(Chùm vệ tinh quỹ đạo thấp LEO)&lt;/i&gt;&lt;br&gt;&lt;br&gt;• &lt;b&gt;Băng tần Ku-band:&lt;/b&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;– Downlink: 10.7 – 12.7 GHz&lt;br&gt;&amp;nbsp;&amp;nbsp;– Uplink: 14.0 – 14.5 GHz&lt;br&gt;• &lt;b&gt;RTT toàn tuyến tham khảo:&lt;/b&gt; ~25 – 60 ms" vertex="1">
+          <mxGeometry height="152" width="255" x="325" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_pop_sat" edge="1" parent="zone_starlink_infra" source="k3_pop" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=classic;endArrow=classic;strokeWidth=2;strokeColor=#3730A3;fontFamily=Arial;fontSize=10;fontStyle=1;labelBackgroundColor=#EEF2FF;" target="k3_sat" value="Ka-band">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zone_field" parent="1" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=36;fillColor=#0F766E;strokeColor=#0F766E;strokeWidth=2;swimlaneFillColor=#E6F4F1;fontFamily=Arial;fontSize=12;fontStyle=1;fontColor=#FFFFFF;" value="TRẠM HIỆN TRƯỜNG / BÀN THỬ (MẠNG B — SAU CGNAT)" vertex="1">
+          <mxGeometry height="485" width="720" x="790" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="k4_dish" parent="zone_field" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#0F766E;strokeWidth=1.5;fontFamily=Arial;fontSize=11;fontColor=#1A202C;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=8;spacingBottom=8;" value="&lt;b&gt;KHỐI 4: BỘ THU STARLINK MINI&lt;/b&gt;&lt;br&gt;• Tích hợp Router Wi-Fi (CGNAT IPv4)&lt;br&gt;• Nguồn cấp: 12–48 V DC (25–40 W)&lt;br&gt;• Kết nối ra Gateway: Cáp LAN RJ45" vertex="1">
+          <mxGeometry height="120" width="245" x="25" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="k5_pi" parent="zone_field" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#0F766E;strokeWidth=1.5;fontFamily=Arial;fontSize=11;fontColor=#1A202C;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=8;spacingBottom=8;" value="&lt;b&gt;KHỐI 5: RASPBERRY PI 4&lt;/b&gt;&lt;br&gt;&lt;i&gt;(Gateway Truyền thông — Đặt dưới đất)&lt;/i&gt;&lt;br&gt;&lt;br&gt;• &lt;b&gt;VPN Client&lt;/b&gt; (WireGuard)&lt;br&gt;&amp;nbsp;&amp;nbsp;chủ động kết nối ra VPS&lt;br&gt;• Cầu nối &lt;b&gt;UDP ↔ UART&lt;/b&gt; (systemd)&lt;br&gt;• Chuyển tiếp nguyên khung ICD 21B&lt;br&gt;• Đếm lỗi CRC, đo mạng (iperf3/mtr)&lt;br&gt;&lt;br&gt;&lt;i&gt;Lưu ý: Tắt Serial Console trên Linux&lt;/i&gt;" vertex="1">
+          <mxGeometry height="235" width="245" x="25" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_dish_pi" edge="1" parent="zone_field" source="k4_dish" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=classic;endArrow=classic;strokeWidth=2;strokeColor=#0F766E;fontFamily=Arial;fontSize=11;fontStyle=1;labelBackgroundColor=#E6F4F1;" target="k5_pi" value="Cáp mạng RJ45 (Ethernet)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="k6_mcu" parent="zone_field" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#0F766E;strokeWidth=1.5;fontFamily=Arial;fontSize=11;fontColor=#1A202C;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=8;spacingBottom=8;" value="&lt;b&gt;KHỐI 6: BOARD VI ĐIỀU KHIỂN (MCU)&lt;/b&gt;&lt;br&gt;&lt;i&gt;STM32F407VGT6 (Logic 3.3V-Nguồn 5V)&lt;/i&gt;&lt;br&gt;&lt;br&gt;• Nhận gói CMD qua UART2 (115200 8N1)&lt;br&gt;• Kiểm tra Magic, Version, CRC-16 &amp;amp; seq&lt;br&gt;• Xuất 4 kênh PWM-TIM4 (50 Hz, 1000–2000 µs)&lt;br&gt;• Đọc ADC1_IN1 (PA 1) đo áp pin vbat_mV&lt;br&gt;&lt;div&gt;• Gửi gói TELEM 10 Hz ngược về Pi 4&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="235" width="245" x="450" y="85" as="geometry" />
+        </mxCell>
+        <mxCell id="k6_failsafe" parent="zone_field" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FEF2F2;strokeColor=#B91C1C;strokeWidth=1.5;fontFamily=Arial;fontSize=11;fontColor=#7F1D1D;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=8;spacingBottom=8;" value="&lt;b&gt;CƠ CHẾ AN TOÀN (FAILSAFE)&lt;/b&gt;&lt;br&gt;• Khởi động luôn ở &lt;b&gt;DISARMED (ga = 0)&lt;/b&gt;&lt;br&gt;• Mất CMD &amp;gt; &lt;b&gt;500 ms&lt;/b&gt;: Servo về giữa, hạ ga&lt;br&gt;• Mất CMD &amp;gt; &lt;b&gt;2 s&lt;/b&gt;: Khóa FAILSAFE (chờ ARM)&lt;br&gt;• &lt;b&gt;Independent Watchdog (IWDG)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="120" width="245" x="450" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_mcu_fs" edge="1" parent="zone_field" source="k6_mcu" style="endArrow=none;dashed=1;html=1;strokeWidth=1.5;strokeColor=#B91C1C;" target="k6_failsafe" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uart_tx" edge="1" parent="zone_field" style="endArrow=classic;startArrow=none;html=1;strokeWidth=2;strokeColor=#1A202C;fontFamily=Arial;fontSize=10;fontStyle=1;labelBackgroundColor=#E6F4F1;verticalAlign=bottom;" value="GPIO 14 (TX) → RX (PA 3)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="270" y="245" as="sourcePoint" />
+            <mxPoint x="450" y="245" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="uart_rx" edge="1" parent="zone_field" style="endArrow=none;startArrow=classic;html=1;strokeWidth=2;strokeColor=#1A202C;fontFamily=Arial;fontSize=10;fontStyle=1;labelBackgroundColor=#E6F4F1;verticalAlign=bottom;" value="GPIO 15 (RX) ← TX (PA 2)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="270" y="278" as="sourcePoint" />
+            <mxPoint x="450" y="278" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="uart_gnd" edge="1" parent="zone_field" style="endArrow=none;startArrow=none;html=1;strokeWidth=2;strokeColor=#4A5568;fontFamily=Arial;fontSize=10;fontStyle=1;labelBackgroundColor=#E6F4F1;verticalAlign=bottom;" value="GND — GND (Đất chung)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="270" y="311" as="sourcePoint" />
+            <mxPoint x="450" y="311" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="uart_lbl" parent="zone_field" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=10;fontColor=#0F766E;" value="&lt;b&gt;UART 115200 baud&lt;/b&gt;&lt;br&gt;8N1 · Logic 3.3V&lt;br&gt;&lt;i&gt;(Pin 8 / Pin 10 / Pin 6 trên Pi 4)&lt;/i&gt;" vertex="1">
+          <mxGeometry height="56" width="160" x="280" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="zone_actuators" parent="1" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;startSize=36;fillColor=#C53030;strokeColor=#C53030;strokeWidth=2;swimlaneFillColor=#FDF2F0;fontFamily=Arial;fontSize=12;fontStyle=1;fontColor=#FFFFFF;" value="KHỐI 7: CƠ CẤU CHẤP HÀNH &amp;amp; NGUỒN" vertex="1">
+          <mxGeometry height="610" width="255" x="1605" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="act_s1" parent="zone_actuators" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#C53030;strokeWidth=1.5;fontFamily=Arial;fontSize=11;fontColor=#1A202C;align=center;verticalAlign=middle;spacing=6;" value="&lt;b&gt;Servo 1 — Cánh liệng trái&lt;/b&gt;&lt;br&gt;&lt;i&gt;Aileron L · MG90S · PD 12&lt;/i&gt;" vertex="1">
+          <mxGeometry height="58" width="215" x="20" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="act_s2" parent="zone_actuators" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#C53030;strokeWidth=1.5;fontFamily=Arial;fontSize=11;fontColor=#1A202C;align=center;verticalAlign=middle;spacing=6;" value="&lt;b&gt;Servo 2 — Cánh liệng phải&lt;/b&gt;&lt;br&gt;&lt;i&gt;Aileron R · MG90S · PD 13&lt;/i&gt;" vertex="1">
+          <mxGeometry height="58" width="215" x="20" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="act_s3" parent="zone_actuators" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#C53030;strokeWidth=1.5;fontFamily=Arial;fontSize=11;fontColor=#1A202C;align=center;verticalAlign=middle;spacing=6;" value="&lt;b&gt;Servo 3 — Cánh lái độ cao&lt;/b&gt;&lt;br&gt;&lt;i&gt;Elevator · MG90S · PD 14&lt;/i&gt;" vertex="1">
+          <mxGeometry height="58" width="215" x="20" y="222" as="geometry" />
+        </mxCell>
+        <mxCell id="act_esc" parent="zone_actuators" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFF5F5;strokeColor=#9B2C2C;strokeWidth=1.5;fontFamily=Arial;fontSize=11;fontColor=#742A2A;align=center;verticalAlign=middle;spacing=6;" value="&lt;b&gt;ESC 30A &amp;amp; Motor A2212&lt;/b&gt;&lt;br&gt;&lt;i&gt;Throttle · PD 15&lt;/i&gt;&lt;br&gt;&lt;b&gt;(Tháo cánh quạt khi thử bàn)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="72" width="215" x="20" y="304" as="geometry" />
+        </mxCell>
+        <mxCell id="act_pwr" parent="zone_actuators" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#C53030;strokeWidth=1.5;fontFamily=Arial;fontSize=11;fontColor=#1A202C;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=8;spacingBottom=8;" value="&lt;b&gt;NGUỒN ĐIỆN &amp;amp; AN TOÀN VẬT LÝ&lt;/b&gt;&lt;br&gt;&lt;br&gt;• Pin LiPo 3S 11.1V 2200mAh&lt;br&gt;• &lt;b&gt;UBEC 5V 5A rời&lt;/b&gt; nuôi riêng 3 Servo&amp;nbsp; &amp;nbsp;(chống reset)&lt;br&gt;• Mạch hạ áp &lt;b&gt;LM2569&lt;/b&gt; - Nguồn 5V nuôi&lt;br&gt;&lt;div&gt;&amp;nbsp;&amp;nbsp;riêng&amp;nbsp; STM32&lt;/div&gt;&lt;div&gt;• Cầu phân áp ở chân PA1 để hạ áp về mức an toàn (2,27 V) cho chân ADC&lt;/div&gt;&lt;div&gt;• Công tắc ngắt nguồn khẩn cấp ≥ 30A&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="168" width="215" x="20" y="412" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_pc_vps" edge="1" parent="1" source="k1_pc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;startArrow=classic;endArrow=classic;strokeWidth=2.5;strokeColor=#2B6CB0;fontFamily=Arial;fontSize=10.5;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.45;entryDx=0;entryDy=0;" target="k2_vps" value="UDP: CMD 21B ↔ TELEM + PING">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_vps_pop" edge="1" parent="1" source="k2_vps" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;startArrow=classic;endArrow=classic;strokeWidth=2.5;strokeColor=#C07A1C;fontFamily=Arial;fontSize=10.5;fontStyle=1;labelBackgroundColor=#FFFFFF;" value="Internet (Đường hầm VPN)">
+          <mxGeometry relative="1" x="-0.0637" as="geometry">
+            <Array as="points">
+              <mxPoint x="605" y="233" />
+            </Array>
+            <mxPoint x="590" y="342.0000000000002" as="sourcePoint" />
+            <mxPoint x="810" y="233" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_sat_dish" edge="1" parent="1" source="k3_sat" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;startArrow=classic;endArrow=classic;strokeWidth=2.5;strokeColor=#3730A3;dashed=1;dashPattern=8 4;fontFamily=Arial;fontSize=10.5;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="k4_dish" value="Sóng vệ tinh Ku-band (DL: 10.7–12.7 GHz | UL: 14.0–14.5 GHz)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1242" y="365" />
+              <mxPoint x="937" y="365" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_pwm_1" edge="1" parent="1" source="k6_mcu" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;startArrow=none;endArrow=classic;strokeWidth=2;strokeColor=#C53030;fontFamily=Arial;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.2;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="act_s1" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1540" y="560" />
+              <mxPoint x="1540" y="307" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_pwm_2" edge="1" parent="1" source="k6_mcu" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;startArrow=none;endArrow=classic;strokeWidth=2;strokeColor=#C53030;fontFamily=Arial;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.4;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="act_s2" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1555" y="600" />
+              <mxPoint x="1555" y="389" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_pwm_3" edge="1" parent="1" source="k6_mcu" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;startArrow=none;endArrow=classic;strokeWidth=2;strokeColor=#C53030;fontFamily=Arial;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.6;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="act_s3" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1570" y="640" />
+              <mxPoint x="1570" y="471" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_pwm_4" edge="1" parent="1" source="k6_mcu" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;startArrow=none;endArrow=classic;strokeWidth=2;strokeColor=#C53030;fontFamily=Arial;fontSize=10;fontStyle=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.8;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="act_esc" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1585" y="680" />
+              <mxPoint x="1585" y="560" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pwm_lbl" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF5F5;strokeColor=#C53030;fontFamily=Arial;fontSize=10;fontColor=#9B2C2C;align=center;verticalAlign=middle;" value="&lt;b&gt;4 × PWM&lt;/b&gt;&lt;br&gt;50 Hz&lt;br&gt;1000–2000 µs" vertex="1">
+          <mxGeometry height="52" width="80" x="1518" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="footer" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=11;fontStyle=2;fontColor=#4A5568;" value="Chú thích: Mũi tên hai chiều (↔) biểu diễn truyền dữ liệu hai chiều (CMD đi, TELEM/PING về). Dây GND vẽ không mũi tên (mốc điện áp chung). Đường nét đứt biểu diễn liên kết vô tuyến vệ tinh Ku-band." vertex="1">
+          <mxGeometry height="28" width="1820" x="40" y="915" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
